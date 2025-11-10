@@ -23,14 +23,14 @@ const showProgressBar = computed(() => $slidev.themeConfigs.showProgressBar !== 
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 8px;
-  background-color: #e0e0e0;
+  height: 6px;
+  background-color: rgba(0, 0, 0, 0.06);
   z-index: 1000;
 }
 
 .progress-bar-fill {
   height: 100%;
-  background-color: #d3d3d3; /* Light grey */
+  background-color: var(--progressbar-color, #6BA368);
   transition: width 0.3s ease;
 }
 </style>

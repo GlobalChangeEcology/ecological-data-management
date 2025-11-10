@@ -1,12 +1,21 @@
 /* Base Admonition Styles */
 .admonition {
-  padding: 8px 16px;
-  margin: 10px 0;
-  color: inherit;
-  border-radius: 6px;
-  font-size: 0.85rem;
+  position: relative;
+  margin: 14px 0;
+  padding: 18px 20px 18px 52px; /* leave space for emoji */
+  border-radius: 16px;
   font-family: var(--custom-main-font);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #111827;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  border-left: 4px solid var(--admon-type-color, var(--slidev-theme-accent));
+  background: linear-gradient(135deg, var(--admon-bg-start, #f5f6f8), var(--admon-bg-end, #ffffff));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
+.admonition:hover { transform: translateY(-1px) scale(1.01); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+.admonition:focus-within { outline: 1px dashed rgba(0,0,0,0.2); outline-offset: 2px; }
 
 .admonition p {
   margin: 0;
@@ -21,40 +30,11 @@
 }
 
 /* Admonition Types */
-.admonition.important,
-.admonition-type.important {
-  background-color: #f3e5f5; /* Light purple */
-  border-left: 5px solid #9c27b0; /* Purple border */
-  color: #6a1b9a; /* Dark purple text */
-}
-
-.admonition.tip,
-.admonition-type.tip {
-  background-color: #e7f5e9; /* Light green */
-  border-left: 5px solid #4caf50; /* Green border */
-  color: #2e7d32; /* Dark green text */
-}
-
-.admonition.warning,
-.admonition-type.warning {
-  background-color: #fff4e5; /* Light orange */
-  border-left: 5px solid #ff9800; /* Orange border */
-  color: #e65100; /* Dark orange text */
-}
-
-.admonition.caution,
-.admonition-type.caution {
-  background-color: #fdecea; /* Light red */
-  border-left: 5px solid #f44336; /* Red border */
-  color: #b71c1c; /* Dark red text */
-}
-
-.admonition.info,
-.admonition-type.info {
-  background-color: #e3f2fd; /* Light blue */
-  border-left: 5px solid #2196f3; /* Blue border */
-  color: #0d47a1; /* Dark blue text */
-}
+.admonition.info { --admon-type-color: #2196f3; --admon-bg-start: #e3f2fd; --admon-bg-end: #f8fbff; }
+.admonition.tip { --admon-type-color: #4caf50; --admon-bg-start: #e7f5e9; --admon-bg-end: #f4fcf5; }
+.admonition.warning { --admon-type-color: #ff9800; --admon-bg-start: #fff4e5; --admon-bg-end: #fff8ee; }
+.admonition.caution { --admon-type-color: #f44336; --admon-bg-start: #fdecea; --admon-bg-end: #fff5f5; }
+.admonition.important { --admon-type-color: #9c27b0; --admon-bg-start: #f3e5f5; --admon-bg-end: #faf5fc; }
 
 /* Custom Admonition */
 .admonition.custom,

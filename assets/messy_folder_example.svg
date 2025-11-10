@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" style="background:#f9f9f9">
+  <defs>
+    <style>
+      .folder { fill: #FDB62F; }
+      .file { fill: #6BA368; }
+      .script { fill: #4A90E2; }
+      .broken { fill: #E74C3C; }
+      .text { font-family: 'Courier New', monospace; font-size: 13px; fill: #2c3e50; }
+      .path { font-family: 'Courier New', monospace; font-size: 12px; fill: #7f8c8d; font-weight: bold; }
+      .icon-text { font-family: sans-serif; font-size: 16px; fill: white; font-weight: bold; }
+    </style>
+  </defs>
+  
+  <!-- Window chrome -->
+  <rect x="10" y="10" width="580" height="500" rx="8" fill="white" stroke="#ddd" stroke-width="2"/>
+  <rect x="10" y="10" width="580" height="35" rx="8" fill="#e8e8e8"/>
+  
+  <!-- Window controls -->
+  <circle cx="28" cy="27" r="6" fill="#ff5f57"/>
+  <circle cx="48" cy="27" r="6" fill="#ffbd2e"/>
+  <circle cx="68" cy="27" r="6" fill="#28c840"/>
+  
+  <!-- Path bar -->
+  <text x="90" y="32" class="path">~/BirdData_2021_final_v4_reallyfinal/</text>
+  
+  <!-- Folder icon header -->
+  <rect x="20" y="55" width="30" height="24" rx="2" class="folder"/>
+  <text x="60" y="72" class="text" style="font-weight:bold">BirdData_2021_final_v4_reallyfinal</text>
+  
+  <!-- File list -->
+  <g transform="translate(35, 95)">
+    <!-- Spreadsheets with cryptic names -->
+    <rect x="0" y="0" width="24" height="28" rx="2" class="file"/>
+    <text x="8" y="18" class="icon-text" font-size="14">📊</text>
+    <text x="32" y="18" class="text">data_v3.xlsx</text>
+    
+    <rect x="0" y="35" width="24" height="28" rx="2" class="file"/>
+    <text x="8" y="53" class="icon-text" font-size="14">📊</text>
+    <text x="32" y="53" class="text">final_data_COPY.xlsx</text>
+    
+    <rect x="0" y="70" width="24" height="28" rx="2" class="file"/>
+    <text x="8" y="88" class="icon-text" font-size="14">📊</text>
+    <text x="32" y="88" class="text">Bird_obs_2021.xlsx</text>
+    
+    <rect x="0" y="105" width="24" height="28" rx="2" class="file"/>
+    <text x="8" y="123" class="icon-text" font-size="14">📊</text>
+    <text x="32" y="123" class="text">data_cleaned_v2_FINAL.xlsx</text>
+    
+    <rect x="0" y="140" width="24" height="28" rx="2" class="file"/>
+    <text x="8" y="158" class="icon-text" font-size="14">📊</text>
+    <text x="32" y="158" class="text">cols_a_b_c_backup.xlsx</text>
+    <text x="250" y="158" class="text" style="fill:#e74c3c">← cryptic column names!</text>
+    
+    <rect x="0" y="175" width="24" height="28" rx="2" class="file"/>
+    <text x="8" y="193" class="icon-text" font-size="14">📊</text>
+    <text x="32" y="193" class="text">temp_data.xlsx</text>
+    
+    <rect x="0" y="210" width="24" height="28" rx="2" class="file"/>
+    <text x="8" y="228" class="icon-text" font-size="14">📊</text>
+    <text x="32" y="228" class="text">all_sites_merged_NEW.xlsx</text>
+    
+    <rect x="0" y="245" width="24" height="28" rx="2" class="file"/>
+    <text x="8" y="263" class="icon-text" font-size="14">📊</text>
+    <text x="32" y="263" class="text">data_x1_x2_x3.xlsx</text>
+    <text x="200" y="263" class="text" style="fill:#e74c3c">← what is x1?</text>
+    
+    <rect x="0" y="280" width="24" height="28" rx="2" class="file"/>
+    <text x="8" y="298" class="icon-text" font-size="14">📊</text>
+    <text x="32" y="298" class="text">output_june.xlsx</text>
+    
+    <rect x="0" y="315" width="24" height="28" rx="2" class="file"/>
+    <text x="8" y="333" class="icon-text" font-size="14">📊</text>
+    <text x="32" y="333" class="text">birds_USE_THIS_ONE.xlsx</text>
+    
+    <!-- Scripts -->
+    <rect x="0" y="355" width="24" height="28" rx="2" class="script"/>
+    <text x="8" y="373" class="icon-text" font-size="14">🐍</text>
+    <text x="32" y="373" class="text">analysis.py</text>
+    
+    <rect x="0" y="390" width="24" height="28" rx="2" class="script"/>
+    <text x="8" y="408" class="icon-text" font-size="14">R</text>
+    <text x="32" y="408" class="text">plots_v2.R</text>
+    
+    <rect x="0" y="425" width="24" height="28" rx="2" class="broken"/>
+    <text x="8" y="443" class="icon-text" font-size="14">💥</text>
+    <text x="32" y="443" class="text">clean_data_OLD_BROKEN.py</text>
+    <text x="250" y="443" class="text" style="fill:#e74c3c">← won't run!</text>
+  </g>
+  
+  <!-- Warning box -->
+  <rect x="20" y="470" width="560" height="30" rx="4" fill="#fff3cd" stroke="#ffc107" stroke-width="1.5"/>
+  <text x="30" y="490" style="font-family:sans-serif; font-size:12px; fill:#856404; font-weight:bold">⚠️ No README • No metadata • No idea which file is current</text>
+</svg>

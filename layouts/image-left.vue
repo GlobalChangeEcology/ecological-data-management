@@ -43,7 +43,7 @@ const imageStyle = computed(() => ({
 </script>
 
 <template>
-  <div class="grid grid-cols-2 w-full h-full slidev-layout default">
+  <div class="grid grid-cols-2 gap-6 w-full h-full slidev-layout default">
     <!-- Image Section -->
     <div class="image-container" :style="imageContainerStyle">
       <div class="image" :style="imageStyle"></div>
@@ -55,3 +55,20 @@ const imageStyle = computed(() => ({
     <ProgressBar />
   </div>
 </template>
+
+<style scoped>
+.content {
+  padding: 1rem 1.5rem;
+  max-width: 90%;
+}
+
+.image-container {
+  padding: 0.5rem;
+}
+
+.image {
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+</style>

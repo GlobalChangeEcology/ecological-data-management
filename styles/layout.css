@@ -3,6 +3,7 @@
   --slidev-theme-secondary: #374151; /* Medium gray (not dark green) */
   --slidev-theme-accent: #6BA368; /* Orange accent (not blue) */
   --background-color: #F9FAFB; /* Light gray background */
+  --slide-fit-scale: 1;
   
   /* Add new color variables for more flexibility */
   --text-color: #374151;
@@ -10,20 +11,33 @@
   --hover-color: #6BA368; /* Darker orange for hover states */
   --border-color: #E5E7EB;
   --custom-main-font: 'Inter', 'Roboto', 'Arial', sans-serif; /* Modern font */
+  --custom-heading-font: 'Poppins', 'DM Sans', 'Inter', 'Segoe UI', sans-serif;
+  --watermark-url: url('../assets/logo.png');
+  --header-height: 60px; /* Used to offset floating elements below fixed header */
+  --progressbar-color: #6BA368; /* Keep progress bar a single, consistent color */
 }
 
+/* FAIR accent helpers for per-slide narratives */
+.findable { --slidev-theme-accent: #2563EB; }
+.accessible { --slidev-theme-accent: #F59E0B; }
+.interoperable { --slidev-theme-accent: #10B981; }
+.reusable { --slidev-theme-accent: #EF4444; }
+
 #slide-container {
-  height: 100% !important;
   background-color: var(--background-color); /* Light background for slides */
 }
 
+
 .slidev-layout {
   font-family: var(--custom-main-font);
-  font-size: 16px;
+  font-size: 1.1rem;
   color: var(--slidev-theme-primary);
   line-height: 1.6;
-  background-color: var(--background-color);
-  padding: 1.5rem; /* Add padding for content */
+  background: linear-gradient(180deg, #ffffff 0%, #f7f9fb 100%);
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.04);
+  position: relative;
 }
 
 /* Headings */
@@ -33,9 +47,10 @@ h1 {
   color: var(--slidev-theme-accent); /* Accent color */
   text-align: left; /* Align left for consistency */
   margin-bottom: 1.2rem; /* Adjust spacing below */
-  text-transform: uppercase; /* Keep uppercase for a professional look */
+  text-transform: none; /* Respect Title Case */
   padding-bottom: 0.4rem; /* Reduce padding for better balance */
   letter-spacing: 0.05em; /* Add slight letter spacing for readability */
+  font-family: var(--custom-heading-font);
 }
 
 h2 {
@@ -45,6 +60,7 @@ h2 {
   text-align: left; /* Align left for consistency */
   margin-bottom: 0.2rem;  /* Add spacing below */
   letter-spacing: 0.03em; /* Subtle letter spacing */
+  font-family: var(--custom-heading-font);
 }
 
 h3 {
@@ -54,6 +70,7 @@ h3 {
   text-align: left; /* Align left for readability */
   margin-top: 0; /* Remove extra spacing above h3 */
   margin-bottom: 0.8rem; /* Keep spacing below h3 consistent */
+  font-family: var(--custom-heading-font);
 }
 
 h4 {
@@ -63,6 +80,7 @@ h4 {
   margin-bottom: 0.6rem; /* Add spacing below */
   text-align: left; /* Align left for readability */
   font-style: italic; /* Keep italic for differentiation */
+  font-family: var(--custom-heading-font);
 }
 
 /* Styling for h2 + p layout */
@@ -104,15 +122,18 @@ a:hover {
 
 /* Images */
 img {
-  border-radius: 8px; /* Rounded corners for a modern look */
+  border-radius: 12px; /* Rounded corners for a modern look */
+  box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  transition: transform 0.25s ease;
 }
+img:hover { transform: scale(1.0125); }
 
 /* Styling for ordered and unordered lists */
 ol, ul {
   margin: 1rem 0; /* Add spacing above and below the list */
   padding-left: 2rem; /* Indent the list for better readability */
   list-style-position: outside; /* Ensure bullets/numbers are outside the text */
-  font-size: 1.0rem; /* Adjust font size for better readability */
+  font-size: 1.05rem; /* Slightly larger for readability in rooms */
   line-height: 1.8; /* Improve spacing between list items */
   color: var(--text-color, #374151); /* Use main text color */
 }
@@ -132,6 +153,9 @@ li {
   margin-bottom: 0.5rem; /* Add spacing between list items */
 }
 
+/* Colored list markers using accent */
+ul li::marker { color: var(--slidev-theme-accent); font-size: 1.15em; }
+
 /* Optional: Add hover effect for links inside list items */
 li a {
   color: var(--slidev-theme-accent); /* Accent color for links */
@@ -146,7 +170,8 @@ li a:hover {
 }
 /* Default Layout */
 .slidev-layout.default {
-  padding-top: 70px; /* Add padding for content */
+  padding-top: 80px; /* Ensure content clears the fixed header */
+  padding-bottom: 56px; /* Ensure content clears the fixed footer */
   overflow-y: auto; /* Ensures scrollable content */
   flex: 1; /* Ensures the content takes up remaining space in a flex container */
 }
@@ -177,6 +202,23 @@ li a:hover {
   }
 }
 
+.cover-avatar {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.cover-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Table of Contents */
 .toc ul {
   list-style: none; /* Remove bullet points */
@@ -198,3 +240,110 @@ li a:hover {
   text-decoration: underline; /* Add underline on hover */
 }
 
+/* Keep Mermaid diagrams inside the slide bounds */
+.mermaid {
+  overflow: hidden;
+}
+
+.mermaid svg {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* Make markdown tables less likely to overflow */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  word-break: break-word;
+}
+
+/* Clearer table styling */
+table thead th {
+  background: #eef2f7;
+  color: #1f2937;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-color, #E5E7EB);
+}
+table th, table td {
+  padding: 8px 10px;
+  border: 1px solid var(--border-color, #E5E7EB);
+}
+table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+/* Code blocks and inline code */
+pre.shiki,
+pre[class*="language-"] {
+  border-radius: 10px;
+  border: 1px solid var(--border-color, #E5E7EB);
+  padding: 14px 16px;
+  overflow: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+code {
+  font-family: var(--fonts-mono, 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+  font-size: 0.95em;
+}
+
+:not(pre) > code {
+  background: #f3f4f6 !important;
+  color: #374151 !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 6px;
+  padding: 0.12em 0.4em;
+  font-weight: 500;
+}
+
+/* Blockquotes */
+blockquote {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--slidev-theme-accent, #6BA368);
+  background: rgba(0,0,0,0.03);
+  border-radius: 6px;
+}
+
+/* Keyboard keys */
+kbd {
+  background: #111827;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.8em;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Horizontal rule */
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(0,0,0,0.2), transparent);
+  margin: 1.25rem 0;
+}
+
+/* Better list spacing inside columns */
+.slidev-layout li > :is(p, ul, ol) { margin-top: 0.15rem; }
+
+/* Subtle page transition easing for enter/leave */
+.v-enter-from, .v-leave-to { opacity: 0; transform: translateY(8px); }
+.v-enter-active, .v-leave-active { transition: all 0.4s ease; }
+
+/* Optional low-opacity watermark in bottom-right (enabled when root has .has-watermark) */
+.has-watermark .slidev-layout::after {
+  content: '';
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 80px;
+  height: 80px;
+  background-image: var(--watermark-url);
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.08;
+  pointer-events: none;
+}

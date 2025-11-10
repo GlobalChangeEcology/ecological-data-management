@@ -32,11 +32,27 @@ export default {
       type: String,
       default: "#3498db", // Default rectangle color
     },
+    stroke: {
+      type: String,
+      default: "#000000", // Default stroke color
+    },
+    strokeWidth: {
+      type: Number,
+      default: 1, // Default stroke width
+    },
+    fill: {
+      type: String,
+      default: "", // Fill color - empty string means use 'color' prop, 'none'/'transparent' means no fill
+    },
     fillStyle: {
       type: String,
       default: "hachure", // Default fill style
       validator: (value) =>
         ["hachure", "solid", "zigzag", "cross-hatch", "dots", "dashed", "zigzag-line"].includes(value),
+    },
+    roughness: {
+      type: Number,
+      default: 1, // Default roughness level
     },
     text: {
       type: String,
@@ -83,12 +99,30 @@ export default {
       // Clear the canvas
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Draw the rough rectangle with the specified fill style
-      roughCanvas.rectangle(0, 0, this.width, this.height, {
-        fill: this.color,
-        fillStyle: this.fillStyle, // Use the fillStyle prop
-        stroke: "black",
-      });
+      // Determine fill color
+      let fillColor = null;
+      if (this.fill === 'none' || this.fill === 'transparent') {
+        fillColor = null; // No fill
+      } else if (this.fill) {
+        fillColor = this.fill; // Use explicit fill color
+      } else {
+        fillColor = this.color; // Use color prop as fill
+      }
+
+      // Draw the rough rectangle with the specified options
+      const options = {
+        stroke: this.stroke,
+        strokeWidth: this.strokeWidth,
+        roughness: this.roughness,
+      };
+
+      // Only add fill options if we want a fill
+      if (fillColor) {
+        options.fill = fillColor;
+        options.fillStyle = this.fillStyle;
+      }
+
+      roughCanvas.rectangle(0, 0, this.width, this.height, options);
     },
   },
   computed: {
@@ -132,6 +166,7 @@ export default {
   font-size: 24px;
   font-weight: bold;
   font-family: 'Patrick Hand', cursive; /* Hand-drawn style font */
+  white-space: pre-line; /* allow \n in labels to break lines */
   pointer-events: none; /* Prevent text from interfering with mouse events */
 }
 </style>

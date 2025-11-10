@@ -1,0 +1,4 @@
+date,site,temp_f,precip_inches
+2025-03-15,SiteA,50,0.12
+2025-03-16,SiteB,47,0.20
+2025-03-18,SiteC,53,0.05

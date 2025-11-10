@@ -1,17 +1,36 @@
 /* Default Sticky Note Styles */
 .sticky-note {
   width: var(--width);
-  height: var(--width);
-  background-color: var(--sticky-color, yellow);
+  height: var(--height, auto);
   text-align: var(--text-align, left);
-  max-width: 100%;
-  padding: 1em;
+  max-width: 280px;
+  padding: 1em 1.2em;
   position: relative;
-  box-shadow: 5px 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.08), 4px 4px 12px rgba(0, 0, 0, 0.05);
   font-weight: 400;
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   color: var(--text-color);
-  border: 0.4px solid var(--border-color);
+  border: 0.6px solid var(--border-color);
+  font-family: 'Patrick Hand', var(--custom-main-font);
+  background: linear-gradient(180deg, #fffef5, #fef9c3);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sticky-note:hover { transform: translateY(-2px); filter: brightness(1.03); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+.sticky-note::before {
+  /* Pin/tack */
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #d62828, #641414);
+  box-shadow: 0 2px 2px rgba(0,0,0,0.3);
 }
 
 .sticky-note strong {

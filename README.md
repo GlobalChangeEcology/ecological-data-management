@@ -1,6 +1,6 @@
-# Slidev Template
+# Slidev Theme (GCE)
 
-This is a starter template for creating presentations using [Slidev](https://sli.dev).
+Custom Slidev theme used for the “Ecological Data Management” presentations.
 
 ## Features
 
@@ -10,32 +10,55 @@ This is a starter template for creating presentations using [Slidev](https://sli
 
 ## Getting Started
 
-1. Clone this repository:
+1. Install dependencies
    ```bash
-   git clone <repository-url>
-   cd slidev_template
+   pnpm i
    ```
-
-2. Install dependencies:
+2. Run the main deck
    ```bash
-   npm install
+   slidev slides.md --open
    ```
-
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open your browser at `http://localhost:3030` to view your slides.
 
 ## Customization
 
-- Update the `example.md` file to edit your slides.
-- Modify the `themeConfig` in `example.md` to customize the theme.
+- Edit `slides.md` (or other decks) to change content.
+- Use `themeConfig` in the frontmatter to set `logo`, `author`, `avatar`, and `showProgressBar`.
+- Layouts: `cover`, `default`, `section`, `image-left`, `image-right`, `two-cols`.
+
+### Extra Components
+
+- `<Badge variant="accent|neutral|success|warning|danger|info" :outline="false" :pill="true">Text</Badge>`
+- `<StatCard value="123" label="Datasets" icon="mdi:database" />`
+- `<CodeTabs :tabs="['R','Python']">
+   <template #tab-0>
+   ```r
+   # R code
+   ```
+   </template>
+   <template #tab-1>
+   ```python
+   # Python code
+   ```
+   </template>
+</CodeTabs>`
+
+### New Layouts
+
+- `layout: center` — Centered content; props: `maxWidth`
+- `layout: quote` — Large quote; props: `author`, `maxWidth`
+- `layout: grid-3` — Three equal columns with responsive stacking; props: `gap`, `maxWidth`
+- `layout: hero` — Full-bleed image background with overlay; props: `image`, `overlayColor`, `overlayOpacity`, `align`, `vertical`, `maxWidth`
+
+Cover and section layouts also support background images.
+
+Cover options (frontmatter):
+
+- `overlayColor` (default `#000000`) and `overlayOpacity` (default `0.18`) to control contrast on the cover image
+- `showCoverMeta: true` to display `author`/`avatar` from `themeConfig` (off by default to avoid duplicating custom avatars added directly in slides)
 
 ## Credits
 
-- The **admonition** and **stickynotes** features are inspired by and based on the [Neversink Theme](https://github.com/gureckis/slidev-theme-neversink).
+- The **admonition** and **sticky notes** are inspired by the [Neversink Theme](https://github.com/gureckis/slidev-theme-neversink).
 
 ## License
 

@@ -1,0 +1,4 @@
+id,species,date,observer,site,temperature_C
+1,Parus major,2025-03-15,Ana,SiteA,10.2
+3,Cyanistes caeruleus,2025-03-16,Ana,SiteB,8.9
+4,Parus major,2025-03-18,Ana,SiteA,12.0

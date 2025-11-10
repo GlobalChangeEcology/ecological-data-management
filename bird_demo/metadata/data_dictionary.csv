@@ -1,0 +1,7 @@
+variable,description,unit,example
+id,Unique observation ID,integer,1
+species,Bird species observed,text,Parus major
+date,Date of observation,YYYY-MM-DD,2025-03-15
+observer,Person collecting data,text,Ana
+site,Sampling site,text,SiteA
+temperature_C,Air temperature at site,°C,10.2

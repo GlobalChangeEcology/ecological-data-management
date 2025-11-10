@@ -10,19 +10,23 @@
     "node": ">=18.0.0"
   },
   "scripts": {
-    "build": "slidev build example.md",
-    "dev": "slidev example.md --open",
-    "export": "slidev export example.md",
+    "build": "slidev build slides.md",
+    "dev": "slidev slides.md --open",
+    "export": "slidev export slides.md",
     "screenshot": "slidev export example.md --format png"
   },
   "dependencies": {
     "@iconify/vue": "^4.3.0",
+    "@slidev/theme-default": "^0.25.0",
+    "@slidev/theme-seriph": "^0.25.0",
     "@slidev/types": "^51.5.0",
+    "slidev-addon-fancy-arrow": "^0.13.13",
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
     "@slidev/cli": "^51.5.0",
-    "prettier": "^3.5.3"
+    "prettier": "^3.5.3",
+    "vite": "^6.4.1"
   },
   "//": "Learn more: https://sli.dev/guide/write-theme.html",
   "slidev": {
@@ -33,5 +37,10 @@
         "mono": "Fira Code"
       }
     }
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }

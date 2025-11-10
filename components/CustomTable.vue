@@ -32,8 +32,8 @@
             v-for="(cell, cellIndex) in row"
             :key="cellIndex"
             :style="{ textAlign: cellAlignment[cellIndex] || textAlign }"
+            v-html="cell"
           >
-            {{ cell }}
           </td>
         </tr>
       </tbody>

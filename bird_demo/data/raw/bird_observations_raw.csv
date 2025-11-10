@@ -1,0 +1,6 @@
+id,species,date,observer,site,temperature_C,notes
+1,Parus major,2025-03-15,Ana,SiteA,10.2,
+2,Parus major,2025-03-15,Tom,SiteA,,
+3,Cyanistes caeruleus,2025-03-16,Ana,SiteB,8.9,"sensor drift?"
+4,Parus major,2025-03-18,Ana,SiteA,12.0,
+5,,2025-03-18,Tom,SiteC,11.1,"species missing"

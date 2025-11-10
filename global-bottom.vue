@@ -1,49 +1,52 @@
 <!-- filepath: /Users/stevenhill/Projects/slidev_template/theme/components/Footer.vue -->
 <template>
-  <footer class="custom-footer">
+  <footer class="custom-footer" v-if="$slidev.nav.currentLayout !== 'cover'">
     <div class="footer-left">
       <span>{{ author }}</span> | <span>{{ currentDate }}</span>
     </div>
-    <div v-if="$nav.currentLayout !== 'cover'" class="footer-right">
-      {{ $nav.currentPage }} / {{ $nav.total }}
+    <div class="footer-right">
+      {{ $slidev.nav.currentPage }} / {{ $slidev.nav.total }}
     </div>
   </footer>
+  <!-- Reserve space so content doesn't overlap the fixed footer -->
+  <div class="footer-spacer" />
+  
 </template>
 
 <script setup>
-import { useRoute } from 'vue-router'
-
 // Access the frontmatter globally
 const author = $slidev.themeConfigs.author || 'Unknown Author'
-
-// Get the current date
 const currentDate = new Date().toLocaleDateString()
-
-// Get the current page number
-const route = useRoute()
-const pageNumber = route.meta?.slide || 1
 </script>
 
 <style scoped>
 .custom-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px;
-  font-size: 14px;
-  background-color: transparent; /* Transparent background */
   position: fixed;
+  left: 0;
+  right: 0;
   bottom: 0;
-  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  font-size: 13px;
   z-index: 1000;
-  color: var(--text-color, #000); /* Use the main text color */
+  color: var(--text-color, #1F2937);
+  background: rgba(255, 255, 255, 0.6);
+  border-top: 1px solid var(--border-color, #E5E7EB);
+  backdrop-filter: saturate(140%) blur(8px);
 }
 
-.footer-left {
-  margin-left: 20px;
-}
+.footer-left { margin-left: 8px; }
+.footer-right { margin-right: 8px; font-variant-numeric: tabular-nums; }
 
-.footer-right {
-  margin-right: 20px;
+.footer-spacer { height: 24px; }
+
+@media (prefers-color-scheme: dark) {
+  .custom-footer {
+    background: rgba(17, 24, 39, 0.45);
+    color: rgba(255,255,255,0.88);
+    border-top-color: rgba(255, 255, 255, 0.12);
+  }
 }
 </style>
